@@ -12,6 +12,7 @@ const pesos = n => '$' + String(Math.round(n / 1e4) * 1e4).replace(/\B(?=(\d{3})
 const NACIONAL = 600000; // mediana Casen 2024, 30 horas o más
 
 // ---------- Buscador ----------
+const telefono = matchMedia('(max-width:700px)');
 function buscar(texto) {
   const q = limpia(texto);
   if (!q) return [];
@@ -35,7 +36,12 @@ function buscador(form, input, lista, elegir) {
       lista.children[act].scrollIntoView({ block: 'nearest' });
     }
   };
-  const listo = d => { input.value = d.n; cerrar(); elegir(d); };
+  const listo = d => {
+    input.value = d.n;
+    cerrar();
+    if (telefono.matches) input.blur(); // cierra el teclado, que tapa el resultado
+    elegir(d);
+  };
   input.addEventListener('input', () => { act = -1; ops = buscar(input.value); input.value.trim() ? pintar() : cerrar(); });
   input.addEventListener('focus', () => input.select());
   input.addEventListener('blur', () => setTimeout(cerrar, 150));
@@ -198,7 +204,9 @@ function mostrar(d, deslizar) {
     setTimeout(() => { b.textContent = 'Copiar mi resultado'; }, 1800);
   };
   comparar();
-  if (deslizar) $('portada').scrollIntoView();
+  // En el teléfono el resultado queda bajo el buscador: se baja hasta él cuando el teclado ya se cerró.
+  if (deslizar && telefono.matches) setTimeout(() => $('figura').scrollIntoView(), 300);
+  else if (deslizar) $('portada').scrollIntoView();
 }
 function comparar() {
   $('duo').innerHTML = [actual, otro].filter(Boolean).map(d => `<div><h3>${esc(d.n)}</h3><div class="barras" style="margin:0">${barras(d)}</div><p class="paga">${d.y ? `Sueldo líquido mediano: <b>${pesos(d.y[1])}</b>` : d.o ? `Sueldo bruto: <b>${pesos(d.o.p[1])}</b> (antes de descuentos)` : 'Sin dato de sueldo confiable'}</p></div>`).join('');
