@@ -76,8 +76,8 @@ const PIEL = ['#e8b48a', '#b9764a', '#8a5433', '#f0c8a2'], PELO = ['#3a241a', '#
 const L = 30, P = 9, PISO = 16 * L + 30;
 const semilla = s => [...s].reduce((h, c) => (h * 31 + c.charCodeAt(0)) >>> 0, 7);
 
-function bloque(color, x, y, extra = '') {
-  return `<g class="b" style="transform:translate(${x}px,${y}px)"><path d="M0 0l${P} -${P}h${L}l-${P} ${P}z" fill="${color}"/><path d="M0 0l${P} -${P}h${L}l-${P} ${P}z" fill="#fff" opacity=".35"/>`
+function bloque(color, x, y, extra = '', datos = '') {
+  return `<g class="b"${datos} style="transform:translate(${x}px,${y}px)"><path d="M0 0l${P} -${P}h${L}l-${P} ${P}z" fill="${color}"/><path d="M0 0l${P} -${P}h${L}l-${P} ${P}z" fill="#fff" opacity=".35"/>`
     + `<path d="M${L} 0l${P} -${P}v${L}l-${P} ${P}z" fill="${color}"/><path d="M${L} 0l${P} -${P}v${L}l-${P} ${P}z" fill="#000" opacity=".28"/>`
     + `<rect width="${L}" height="${L}" fill="${color}" stroke="#000" stroke-opacity=".12"/>${extra}</g>`;
 }
@@ -89,7 +89,7 @@ function svgFigura(d, conTexto = true) {
   PLANO.forEach((f, y) => [...f].forEach((c, x) => { if (c !== '.') celdas.push({ c, x, y }); }));
   // Se desarma desde arriba a la derecha, con algo de azar estable.
   celdas.forEach((b, i) => { b.o = b.x * 1.3 - b.y * .5 + ((h ^ (i * 2654435761)) >>> 0) % 1000 / 170 - (b.c === 'E' ? 6 : 0); });
-  const fuera = new Set([...celdas].sort((a, b) => b.o - a.o).slice(0, n));
+  const salen = [...celdas].sort((a, b) => b.o - a.o).slice(0, n), fuera = new Set(salen);
   const pinta = [...celdas].sort((a, b) => b.y - a.y || a.x - b.x);
   const y0 = PISO - 16 * L;
   let s = pinta.filter(b => fuera.has(b)).map(b =>
@@ -98,7 +98,8 @@ function svgFigura(d, conTexto = true) {
     b.c === 'E' ? `<rect x="9" y="8" width="12" height="15" fill="#1c1410"/>` : '')).join('');
   // Los bloques perdidos se apilan a la derecha, 7 por piso.
   let pila = '';
-  for (let i = 0; i < n; i++) pila += bloque(maq, 355 + (i % 7) * L, PISO - L * (1 + Math.floor(i / 7)));
+  salen.forEach((b, i) => { pila += bloque(maq, 355 + (i % 7) * L, PISO - L * (1 + Math.floor(i / 7)), '',
+    ` data-de="${b.x * L + 10},${b.y * L + y0},${col[b.c]}"`); });
   const alto = PISO - L * Math.ceil(n / 7) - 24;
   const que = esRob(d) ? 'robots' : 'IA';
   return `<svg xmlns="http://www.w3.org/2000/svg" width="580" height="550" viewBox="0 0 580 550" role="img" aria-label="${esc(d.n)}: ${n} de 100 bloques pasaron a la pila de ${que}">
@@ -106,6 +107,47 @@ function svgFigura(d, conTexto = true) {
     ${s}${pila}${conTexto ? `<text x="355" y="${alto}" font-family="'Bricolage Grotesque',sans-serif" font-weight="800" font-size="34" fill="${maq}">${n ? `${n} de ${que}` : 'Intacto'}</text>` : ''}</svg>`;
 }
 const dibujar = d => { $('figura').innerHTML = svgFigura(d); };
+
+// ---------- Animación: los bloques vuelan del cuerpo a la pila mientras sube el porcentaje ----------
+const quieto = matchMedia('(prefers-reduced-motion:reduce)');
+let pase = 0;
+function animar(d) {
+  const mio = ++pase, n = max(d);
+  $('resultado').removeAttribute('aria-busy');
+  if (quieto.matches || !Element.prototype.animate) return;
+  const espera = telefono.matches ? 750 : 300; // en el teléfono, primero baja la página
+  const vuelo = 800, reparto = Math.min(900, n * 45), total = vuelo + reparto;
+  $('figura').querySelectorAll('[data-de]').forEach((g, i) => {
+    const [x, y, color] = g.dataset.de.split(',');
+    const [, px, py] = g.style.transform.match(/translate\(([-\d.]+)px,\s*([-\d.]+)px\)/);
+    const delay = espera + reparto * i / n, fill = 'backwards';
+    g.animate([
+      { transform: `translate(${x}px,${y}px)`, easing: 'ease-out' },
+      { transform: `translate(${(+x + +px) / 2}px,${Math.min(y, py) - 40}px)`, easing: 'ease-in' },
+      { transform: `translate(${px}px,${py}px)` }], { duration: vuelo, delay, fill });
+    // Sale con el color de la persona y llega con el de la máquina.
+    const maq = g.querySelector('rect').getAttribute('fill');
+    g.querySelectorAll(`[fill="${maq}"]`).forEach(c => c.animate([{ fill: color }, { fill: color, offset: .3 }, { fill: maq }], { duration: vuelo, delay, fill }));
+  });
+  $('resultado').querySelectorAll('.riel i').forEach(b => b.animate([{ width: 0 }, { width: b.style.width }],
+    { duration: total, delay: espera, fill: 'backwards', easing: 'cubic-bezier(.3,0,.2,1)' }));
+  if (!n) return;
+  const num = $('resultado').querySelector('.num');
+  const poner = v => { num.textContent = `${v}%`; };
+  // El letrero de la pila aparece al final, cuando ya no lo cruzan bloques.
+  $('figura').querySelector('text').animate([{ opacity: 0 }, { opacity: 1 }], { duration: 300, delay: espera + total - 200, fill: 'backwards' });
+  $('resultado').setAttribute('aria-busy', 'true'); // el lector de pantalla espera la cifra final
+  poner(0);
+  const t0 = performance.now() + espera;
+  const paso = t => {
+    if (mio !== pase) return;
+    const k = Math.min(1, Math.max(0, (t - t0) / total));
+    poner(Math.round(n * k));
+    if (k < 1) requestAnimationFrame(paso);
+  };
+  requestAnimationFrame(paso);
+  setTimeout(() => { if (mio === pase) { pase++; poner(n); $('resultado').removeAttribute('aria-busy'); } }, espera + total + 100);
+}
 
 // ---------- Resultado ----------
 const barra = (txt, v, r) => `<div class="fila"><span>${txt}</span><span class="riel"><i class="${r ? 'r' : ''}" style="width:${v}%"></i></span><span>${v}%</span></div>`;
@@ -204,6 +246,7 @@ function mostrar(d, deslizar) {
     setTimeout(() => { b.textContent = 'Copiar mi resultado'; }, 1800);
   };
   comparar();
+  if (deslizar) animar(d);
   // En el teléfono el resultado queda bajo el buscador: se baja hasta él cuando el teclado ya se cerró.
   if (deslizar && telefono.matches) setTimeout(() => $('figura').scrollIntoView(), 300);
   else if (deslizar) $('portada').scrollIntoView();
