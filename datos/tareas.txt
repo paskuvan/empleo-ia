@@ -1,0 +1,123 @@
+15-1251|Escribir, analizar y revisar programas;Corregir errores y volver a probar el código||Aclarar con el equipo qué debe hacer el programa;Hacer pruebas de funcionamiento reales
+15-1252|Diseñar y desarrollar sistemas de software;Corregir y adaptar software existente||Acordar alcances y límites con jefes de proyecto;Coordinar la instalación del sistema
+15-1254|Crear y mantener sitios web;Escribir el código de apoyo de las aplicaciones||Dirigir las actualizaciones del sitio;Acordar prioridades y resolver conflictos con el equipo
+15-1255|Construir sitios web;Escribir código de apoyo para la web||Ajustar conceptos visuales según los comentarios del cliente;Crear prototipos de interfaz
+15-1232|Responder dudas sobre programas y equipos;Leer manuales y diagnosticar fallas||Instalar equipos y cables para los usuarios;Hacer reparaciones menores de hardware
+15-1212|Evaluar riesgos y probar la seguridad de los sistemas;Vigilar el uso de datos y regular accesos||Seguir las alertas de virus para actualizar la protección;Diseñar planes para proteger los archivos
+15-1211|Probar, mantener y monitorear sistemas;Ayudar a los usuarios con problemas informáticos||Resolver fallas para volver a la normalidad;Ampliar sistemas para nuevos usos
+15-1244|Mantener redes y entornos informáticos;Diagnosticar y resolver problemas de red y equipos||Hacer respaldos y recuperación ante desastres;Conversar con los usuarios sobre sus problemas
+15-2051|Identificar relaciones y tendencias en los datos||Procesar grandes volúmenes de datos con software estadístico;Limpiar datos en bruto
+15-1253|Probar cambios antes de publicarlos;Documentar y reportar defectos||Analizar problemas de funcionamiento;Diseñar planes y escenarios de prueba
+13-2011|Preparar y analizar registros y estados financieros;Verificar informes anuales||Revisar cuentas y conciliar diferencias;Preparar asientos de ajuste
+43-3031|Registrar y analizar datos en software contable;Clasificar y resumir datos financieros||Revisar que los documentos cuadren;Hacer tareas generales de oficina
+13-2051|Usar modelos financieros para evaluar decisiones;Analizar datos para orientar inversiones||Valorizar instrumentos financieros;Cultivar la relación con los clientes
+11-3031|Analizar la situación financiera de la empresa;Asistir a clientes con sus consultas||Dirigir al personal de sucursales y áreas;Evaluar costos para planificar presupuestos
+13-2072|Reunir información y responder dudas sobre préstamos;Explicar los tipos de crédito||Analizar si conviene otorgar el préstamo;Recopilar historiales de crédito
+43-3071||Recibir depósitos y verificar montos;Pagar cheques y entregar efectivo|Registrar las transacciones de los clientes;Resolver problemas con sus cuentas
+41-3021|Buscar nuevos clientes;Entrevistar a clientes sobre sus necesidades||Gestionar renovaciones de pólizas;Vender pólizas a personas y empresas
+13-1161|Analizar datos de clientes y hábitos de compra;Preparar informes con gráficos||Presentar propuestas a la gerencia;Seguir las tendencias del sector
+11-2021|Coordinar actividades de promoción;Desarrollar y evaluar la estrategia de marketing||Contratar, formar y evaluar al equipo;Evaluar presupuestos de desarrollo de productos
+27-3031|Publicar contenido en web y redes sociales;Escribir comunicados de prensa||Detectar intereses clave junto a otros gerentes;Cuidar la relación con la comunidad
+13-1071|Entrevistar postulantes sobre su experiencia;Mantener registros de contratación y licencias||Atender conflictos laborales y denuncias;Contratar personas
+13-1111|Reunir y ordenar información sobre problemas;Documentar hallazgos y recomendaciones||Desarrollar soluciones a partir del análisis;Asegurar con el personal que los cambios funcionen
+11-1011|Analizar el desempeño de la empresa;Interpretar políticas y normas||Discutir y coordinar temas con el directorio;Dirigir las políticas de la organización
+11-1021|Revisar estados financieros e informes de ventas;Desarrollar estrategias de promoción||Dirigir las áreas de producción y ventas;Dirigir la gestión administrativa
+11-9051||Recibir y acompañar a los clientes a su mesa|Supervisar la preparación y presentación de los platos;Ayudar en cocina y servicio
+11-9032|Examinar métodos y materiales de enseñanza;Coordinar actividades extracurriculares||Conversar con familias y personal sobre los alumnos;Dirigir a docentes y equipos
+11-9111|Preparar informes de actividad;Mantener sistemas de registro de datos||Supervisar al personal clínico y técnico;Planificar programas de salud
+23-1011|Redactar y revisar documentos legales;Asesorar sobre negocios y responsabilidades||Reunir pruebas y entrevistar a clientes y testigos;Representar a clientes ante tribunales
+23-2011|Investigar leyes, fallos y artículos||Preparar declaraciones y organizar expedientes;Investigar los hechos de cada caso
+23-1023|Leer escritos para establecer los hechos;Redactar resoluciones||Presidir audiencias y escuchar a las partes;Velar por que se cumplan los procedimientos
+25-2021|Planificar actividades de enseñanza;Preparar y corregir pruebas||Enseñar a cada estudiante y al grupo;Establecer normas y mantener la convivencia
+25-2031|Explicar contenidos de una o más materias;Preparar y corregir pruebas||Preparar el material y la sala;Asignar y revisar tareas
+25-2011|||Enseñar habilidades básicas e higiene;Guiar el desarrollo físico y social
+25-4022|Analizar qué información necesita cada usuario;Buscar en material de referencia||Supervisar la operación y el personal;Enseñar a buscar y usar información
+21-1012|Orientar sobre ramos y programas;Informar sobre carreras y admisión||Mantener los registros de estudiantes;Conversar con familias y docentes
+21-1021|||Llevar el historial de cada caso;Entrevistar a personas y familias
+19-3033|Reunir antecedentes de cada persona;Entregar información educativa u ocupacional||Acompañar a personas y familias en crisis;Documentar sesiones y tratamientos
+29-1141|Registrar e informar cambios en los pacientes||Administrar medicamentos y vigilar reacciones;Mantener registros detallados
+31-1131||Reposicionar a pacientes en cama;Transportar muestras y artículos de farmacia|Ayudar a los pacientes en su vida diaria;Vestir y asear a quien no puede hacerlo
+29-1215|||Indicar tratamientos, medicamentos y vacunas;Pedir e interpretar exámenes
+29-1021|Aconsejar sobre cuidado dental y prevención||Operar con instrumentos dentales;Examinar dientes y encías
+31-9091|||Preparar al paciente y esterilizar instrumentos;Tomar radiografías dentales
+29-1051|Informar sobre interacciones, efectos y dosis|Preparar y dispensar medicamentos;Comprobar la pureza de los medicamentos|Revisar recetas y verificar su exactitud;Administrar la farmacia y su personal
+29-1123|Educar sobre fisioterapia y prevención de lesiones||Aplicar programas de tratamiento físico;Registrar la evolución del paciente
+29-1122||Preparar y ordenar los materiales de terapia|Llevar los registros necesarios;Evaluar capacidades físicas y mentales
+29-1127|||Escribir informes clínicos;Evaluar audición, habla y lenguaje
+29-1031|Evaluar necesidades y diseñar planes de alimentación;Aconsejar sobre hábitos saludables||Evaluar el historial de alimentación y salud;Coordinar dietas con el equipo médico
+29-1131|Aconsejar a dueños sobre cuidado y alimentación||Tratar animales enfermos o heridos;Examinar animales para diagnosticar
+29-2042||Conducir la ambulancia al lugar indicado|Dar primeros auxilios y soporte vital;Informar al médico el estado del paciente
+29-2034||Posicionar el equipo y ajustar la exposición;Trasladar pacientes|Acomodar al paciente para una buena imagen;Revisar las imágenes obtenidas
+27-1024|Crear gráficos para productos, logos y sitios;Generar imágenes por computador||Proponer conceptos y bocetos con criterio estético;Conversar con clientes para definir el diseño
+27-3043|Escribir artículos, boletines y discursos;Revisar textos según el cliente||Preparar el texto para su aprobación;Escribir cuentos, novelas y biografías
+27-3041|Evaluar y editar manuscritos;Reescribir para mejorar la lectura||Corregir ortografía y sintaxis en pruebas;Coordinar a reporteros y editores
+27-3023|Seleccionar y organizar el material;Ajustar textos a la edición y al espacio|Fotografiar o grabar eventos noticiosos|Investigar y entrevistar;Reportar las noticias con contexto
+27-3091|Traducir mensajes a otros idiomas;Leer y reescribir textos en otra lengua||Reunir terminología especializada;Escuchar y captar el sentido de quien habla
+27-4021|Retocar imágenes digitales;Definir la imagen y la composición||Gestionar agenda, cuentas y compras;Fotografiar personas y grupos
+27-4032|Armar el material según el guion;Insertar música, diálogos y efectos||Elegir las mejores tomas de cada escena;Operar los equipos de edición
+27-2011|Estudiar personajes y sus relaciones;Escribir o adaptar material||Ensayar y memorizar papeles;Interpretar con voz, gestos y cuerpo
+27-2042||Improvisar música en presentaciones|Tocar o cantar ante público;Practicar hasta dominar cada pieza
+27-1025|||Preparar planos de construcción en CAD;Elegir muebles, arte y accesorios
+17-1011|Preparar información de diseño, materiales y costos;Crear propuestas para conseguir proyectos||Preparar planos a escala;Desarrollar los planos finales de construcción
+17-2051||Inspeccionar el avance de las obras|Diseñar sistemas y estructuras;Calcular cargas, caudales y esfuerzos
+17-2112|||Acordar compras y especificaciones con proveedores;Desarrollar métodos de fabricación y costos
+17-2141|Interpretar planos e informes técnicos;Dar atención técnica a clientes||Diseñar y evaluar equipos mecánicos;Resolver fallas junto a otros ingenieros
+17-2071|Investigar reclamos y problemas;Estudiar mapas y datos para corregir fallas||Diseñar instrumentos e instalaciones eléctricas;Definir proyectos con clientes e ingenieros
+17-2151||Inspeccionar zonas mineras inseguras;Medir gases tóxicos en el aire|Preparar informes técnicos;Supervisar y formar al equipo
+19-1042|Asesorar a médicos e investigadores||Investigar nuevos métodos médicos;Dirigir estudios sobre enfermedades
+19-2031|Interpretar resultados con otros científicos|Analizar compuestos y su composición;Hacer pruebas de control de calidad|Desarrollar y mejorar productos y fórmulas;Escribir informes técnicos y normas
+43-4051|Informar sobre productos y servicios;Registrar consultas y reclamos||Comprobar que el problema quedó resuelto;Calcular cargos y gestionar pagos
+43-9021|Leer documentos e ingresar sus datos;Ordenar y verificar datos antes de ingresarlos||Comparar los datos con el original;Ubicar y corregir errores de ingreso
+43-6014|Contestar llamadas e informar;Crear y mantener bases de datos||Organizar archivos y papeleo;Coordinar el correo y la información interna
+43-6011|Preparar informes, cartas y facturas;Organizar viajes||Manejar la agenda de los ejecutivos;Atender y derivar llamadas
+43-4171|Atender y derivar llamadas;Agendar citas|Recibir pagos y registrarlos;Mantener ordenada la recepción|Recibir y orientar a quien llega;Explicar dónde está cada oficina y persona
+43-4081|Responder consultas sobre el hotel;Hacer y confirmar reservas|Entregar llaves|Recibir huéspedes y asignar habitaciones;Llevar la disponibilidad y las cuentas
+41-2031|Recomendar productos según la necesidad;Etiquetar y organizar la mercadería|Calcular ventas y procesar pagos;Hacer inventario y pedir reposición|Recibir a cada cliente y entender qué busca;Limpiar estantes y mesones
+41-4012|Contactar clientes y explicar productos;Responder sobre precios y condiciones|Revisar niveles de inventario|Negociar contratos y pagos;Preparar cotizaciones a medida
+41-9022|Promocionar propiedades con anuncios;Revisar publicaciones y ofertas||Preparar contratos y documentos de cierre;Coordinar con bancos e inspectores
+41-2011|Ayudar a clientes y resolver reclamos;Informar sobre procedimientos|Recibir pagos;Entregar boletas, devoluciones y vuelto|Consultar precios y calcular cuentas;Saludar a los clientes
+41-9041|Contactar personas y empresas para vender;Explicar productos y precios||Presentar el discurso de venta;Registrar datos y reacciones de los contactos
+43-5071|Comparar los envíos con sus registros|Llevar materiales a cada área|Empacar, sellar y etiquetar;Registrar pesos, cargos y daños
+53-7065||Recibir y contar existencias;Operar equipos de carga|Reponer estantes y vitrinas;Sacar productos de estantes y cajones
+53-7051||Mover los controles de levante;Conducir equipos para transportar material|Pesar materiales y anotar los datos;Operar máquinas de apilado o embalaje
+53-3032||Conducir camiones pesados;Ayudar a cargar y descargar|Revisar que el vehículo esté en buen estado;Usar radio, GPS y equipos de cabina
+53-3033||Conducir vehículos de reparto;Cargar y descargar|Interpretar mapas e indicaciones;Llevar registros de carga y facturas
+53-3054||Conducir pasajeros;Recogerlos en puntos acordados|Comunicarse con la central;Limpiar el auto por dentro y por fuera
+53-3052||Conducir por rutas y horarios fijos;Estacionar para que suban pasajeros|Revisar el vehículo antes de salir;Cobrar pasajes
+53-2011||Dirigir el avión con piloto automático;Vigilar indicadores y paneles|Encender motores y pilotar el vuelo;Inspeccionar el avión antes de salir
+53-2031|Responder dudas sobre vuelos y servicios||Calentar y servir comidas;Vigilar la seguridad de la cabina
+35-1011|||Preparar y cocinar todo tipo de platos;Coordinar al equipo de cocina
+35-2014|Planificar el menú y sus precios||Sazonar y cocinar con criterio propio;Porcionar y presentar los platos
+35-3031||Tomar reservas y recibir a los clientes|Servir platos y bebidas en la mesa;Tomar pedidos
+35-3011||Cobrar las bebidas;Cuadrar la caja|Preparar cócteles;Tomar pedidos en la barra
+35-3023||Cobrar y dar vuelto;Cuadrar la caja|Preparar comidas y bebidas sencillas;Tomar pedidos y calcular cuentas
+35-9021||Lavar platos, ollas y cubiertos;Cargar o descargar camiones|Guardar platos y utensilios limpios;Mantener ordenada la cocina
+51-3011||Vigilar el color del horneado y ajustar el horno|Amasar, cortar y dar forma;Poner la masa en moldes y hornear
+47-2111|||Instalar y probar cableado y equipos;Pasar tubos por muros y zonas ocultas
+47-2152|Revisar planos y normas|Marcar la posición de tuberías;Trazar planos del sistema a tamaño real|Unir cañerías y conexiones;Instalar válvulas y artefactos
+47-2031||Perforar madera, albañilería u hormigón|Cortar y dar forma a los materiales;Instalar ventanas, marcos y pisos
+47-2061|Leer planos e instrucciones|Cargar y distribuir materiales;Medir y marcar el terreno|Limpiar y preparar la obra;Ayudar a carpinteros y albañiles
+47-2141||Pintar letras y decoraciones con plantilla|Aplicar pintura, barniz y terminaciones;Cubrir y proteger superficies
+47-1011|Leer planos y requisitos;Registrar datos de personal y producción|Inspeccionar el avance y la seguridad;Medir y marcar ubicaciones|Supervisar y programar al equipo;Resolver problemas con contratistas
+47-2073||Operar palancas y controles de la máquina;Cargar y mover tierra y rocas|Reparar y mantener la máquina;Coordinar movimientos según señales
+47-2231||Identificar dónde instalar según el sol|Instalar los sistemas solares según norma;Armar paneles y soportes
+49-3023|||Hacer mantenciones y cambios de aceite;Reparar y ajustar frenos
+49-9021|Estudiar planos y recomendaciones del fabricante||Reparar o cambiar piezas y cableado;Hacer mantención preventiva
+49-9071||Cuidar jardines y despejar nieve|Inspeccionar motores y correas;Reparar máquinas y estructuras
+49-9041|Programar máquinas computarizadas||Mantener la maquinaria funcionando;Cambiar componentes dañados
+51-4121||Guiar la llama o el electrodo sobre la pieza;Encender equipos e iniciar el arco|Soldar en posición vertical o elevada;Alinear y sujetar las piezas
+51-6031||Ajustar la máquina según la prenda;Elegir hilos y cierres|Guiar la tela bajo la aguja;Colocar las piezas según las marcas
+51-9061|Analizar datos de prueba|Posicionar productos para probarlos|Inspeccionar materiales según norma;Medir piezas con instrumentos
+37-2011||Barrer, trapear y aspirar pisos;Aplicar químicos sin dañar los pisos|Limpiar y abastecer baños;Recoger y vaciar basura
+37-2012||Barrer y pulir pisos;Aspirar alfombras y tapices|Limpiar habitaciones, baños y pasillos;Vaciar basureros
+37-3011||Cortar el pasto;Operar vehículos y equipos a motor|Abonar, airear y desmalezar;Podar árboles y arbustos
+45-2092|Aconsejar sobre la elección y cuidado de plantas|Plantar, regar, fertilizar y podar;Operar tractores y maquinaria|Cosechar frutas y verduras a mano;Clasificar y almacenar la cosecha
+33-3051|Redactar informes de incidentes|Vigilar situaciones y riesgos|Patrullar, multar y detener;Mantener el orden y responder a emergencias
+33-2011||Dirigir chorros de agua o químicos|Dar primeros auxilios y reanimación;Mantener el cuartel y los equipos
+33-9032||Patrullar para detectar intrusos;Circular entre visitantes para mantener el orden|Controlar entradas y salidas;Escribir informes de novedades
+39-5012|Agendar citas|Lavar y secar el pelo;Cobrar en caja|Cortar y dar forma según cada cliente;Teñir y decolorar
+39-5092|||Aplicar base y esmalte;Limar y dar forma a las uñas
+39-9011|Crear planes de actividades según la edad||Observar y cuidar el juego;Apoyar el desarrollo emocional y social
+39-9031|||Observar y corregir la técnica;Planificar rutinas, música y movimientos
+27-2022|||Organizar y dirigir entrenamientos;Enseñar reglas, técnica y estrategia
+31-9011||Presionar puntos específicos del cuerpo|Masajear músculos y tejidos;Conversar sobre dolores y antecedentes

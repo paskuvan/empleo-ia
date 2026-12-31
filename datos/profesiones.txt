@@ -1,0 +1,123 @@
+15-1251|Programador/a|programador,programadora,coder,informatico,informatica,codigo
+15-1252|Desarrollador/a de software|desarrollador,desarrolladora,ingeniero de software,ingeniera de software,developer,ingeniero informatico
+15-1254|Desarrollador/a web|web,frontend,front end,desarrollo web
+15-1255|Diseñador/a UX/UI|ux,ui,diseño digital,diseñador de interfaces,diseñador de producto
+15-1232|Soporte técnico informático|soporte,help desk,mesa de ayuda,tecnico informatico
+15-1212|Analista de ciberseguridad|ciberseguridad,seguridad informatica,hacker
+15-1211|Analista de sistemas|analista funcional,sistemas
+15-1244|Administrador/a de redes y sistemas|sysadmin,redes,infraestructura,devops
+15-2051|Científico/a de datos|data scientist,datos,data,analista de datos,machine learning
+15-1253|Tester de software (QA)|qa,tester,calidad de software
+13-2011|Contador/a|contador,contadora,contable,contabilidad,auditor,auditora
+43-3031|Asistente contable|auxiliar contable,tenedor de libros,facturacion
+13-2051|Analista financiero/a|finanzas,analista financiera,inversiones
+11-3031|Gerente de finanzas|director financiero,cfo
+13-2072|Ejecutivo/a de créditos|creditos,banco,bancario,prestamos
+43-3071|Cajero/a de banco|cajero bancario,cajera de banco
+41-3021|Agente de seguros|seguros,corredor de seguros
+13-1161|Analista de marketing|marketing,mercadotecnia,investigacion de mercado,estudios de mercado
+11-2021|Gerente de marketing|director de marketing,jefe de marketing
+27-3031|Relaciones públicas|comunicaciones,comunicador,community manager,rrpp,prensa
+13-1071|Especialista en recursos humanos|recursos humanos,rrhh,reclutador,reclutadora,seleccion
+13-1111|Consultor/a de gestión|consultor,consultora,consultoria
+11-1011|Gerente general|ceo,director general,empresario,empresaria,gerente
+11-1021|Gerente de operaciones|operaciones,administrador de empresas,administradora
+11-9051|Administrador/a de restaurante|gerente de restaurante,encargado de restaurante
+11-9032|Director/a de colegio|director de escuela,directora de escuela,rector
+11-9111|Administrador/a de salud|gestor sanitario,director de hospital
+23-1011|Abogado/a|abogado,abogada,derecho,licenciado en derecho
+23-2011|Asistente legal|procurador,procuradora,paralegal
+23-1023|Juez/a|juez,jueza,magistrado
+25-2021|Profesor/a de básica|profesor,profesora,maestro,maestra,docente,profesor de primaria,maestro de primaria
+25-2031|Profesor/a de secundaria|profesor,profesora,maestro,maestra,docente,profesor de media,profesor de instituto,profesor de matematicas,profesor de historia
+25-2011|Educador/a de párvulos|parvularia,parvularios,educadora infantil,preescolar,kinder
+25-4022|Bibliotecario/a|biblioteca
+21-1012|Orientador/a escolar|orientador,orientadora,consejero
+21-1021|Trabajador/a social|trabajador social,trabajadora social,asistente social
+19-3033|Psicólogo/a|psicologo,psicologa,terapeuta,psicologia
+29-1141|Enfermero/a|enfermero,enfermera,enfermeria
+31-1131|Técnico/a en enfermería|tens,auxiliar de enfermeria,tecnico en enfermeria
+29-1215|Médico/a de familia|medico,medica,doctor,doctora,medico general
+29-1021|Dentista|odontologo,odontologa,odontologia
+31-9091|Asistente dental|auxiliar dental
+29-1051|Farmacéutico/a|quimico farmaceutico,farmacia,farmaceutica
+29-1123|Kinesiólogo/a o fisioterapeuta|kinesiologo,kinesiologa,fisioterapeuta,fisio,kine
+29-1122|Terapeuta ocupacional|terapia ocupacional
+29-1127|Fonoaudiólogo/a|fonoaudiologa,logopeda
+29-1031|Nutricionista|nutricion,dietista
+29-1131|Veterinario/a|veterinaria,animales
+29-2042|Paramédico/a|ambulancia,tecnico de emergencias,emergencias
+29-2034|Tecnólogo/a en radiología|radiologia,tecnologo medico,rayos x
+27-1024|Diseñador/a gráfico/a|diseñador,diseñadora,diseño,ilustrador,ilustradora
+27-3043|Escritor/a o redactor/a|escritor,escritora,redactor,redactora,copywriter,guionista
+27-3041|Editor/a de textos|editor,editora,corrector
+27-3023|Periodista|reportero,reportera,noticias
+27-3091|Traductor/a o intérprete|traductor,traductora,interprete
+27-4021|Fotógrafo/a|fotografo,fotografa,fotografia
+27-4032|Editor/a de video|montajista,edicion de video,youtuber,creador de contenido
+27-2011|Actor o actriz|actor,actriz,teatro
+27-2042|Músico/a|musico,musica,cantante
+27-1025|Diseñador/a de interiores|decorador,interiorista
+17-1011|Arquitecto/a|arquitecto,arquitecta,arquitectura
+17-2051|Ingeniero/a civil|ingeniero,ingeniera,ingenieria civil
+17-2112|Ingeniero/a industrial|ingenieria industrial
+17-2141|Ingeniero/a mecánico/a|ingenieria mecanica
+17-2071|Ingeniero/a eléctrico/a|ingenieria electrica
+17-2151|Ingeniero/a en minas|minas,mineria,ingeniero de minas
+19-1042|Investigador/a médico/a|cientifico,cientifica,investigador,investigadora
+19-2031|Químico/a|quimico,quimica,laboratorio
+43-4051|Atención al cliente|servicio al cliente,call center,teleoperador,teleoperadora,ejecutivo de atencion
+43-9021|Digitador/a de datos|digitador,digitadora,ingreso de datos,data entry
+43-6014|Secretario/a o asistente administrativo/a|secretario,secretaria,administrativo,administrativa,asistente,oficinista
+43-6011|Asistente ejecutivo/a|secretaria ejecutiva,asistente de gerencia,asistente virtual
+43-4171|Recepcionista|recepcion
+43-4081|Recepcionista de hotel|hotel,hoteleria
+41-2031|Vendedor/a de tienda|vendedor,vendedora,dependiente,retail,ventas
+41-4012|Representante de ventas|ejecutivo de ventas,comercial,vendedor en terreno
+41-9022|Agente inmobiliario/a|corredor de propiedades,corredora de propiedades,inmobiliaria,bienes raices
+41-2011|Cajero/a|cajero,cajera,supermercado
+41-9041|Telemarketing|televentas,vendedor telefonico
+43-5071|Encargado/a de despacho|despacho,logistica,inventario
+53-7065|Reponedor/a y preparador/a de pedidos|reponedor,reponedora,bodeguero,bodega,almacen,mozo de almacen,picking
+53-7051|Operador/a de grúa horquilla|grua,carretillero,montacargas,gruero
+53-3032|Camionero/a|camionero,camionera,conductor de camion,chofer de camion,trailero
+53-3033|Repartidor/a|repartidor,repartidora,delivery,reparto,mensajero
+53-3054|Taxista|taxi,uber,conductor,conductora,chofer,didi,cabify
+53-3052|Conductor/a de bus|chofer de micro,autobus,colectivo,conductor de autobus
+53-2011|Piloto de avión|piloto,aviador
+53-2031|Tripulante de cabina|azafata,auxiliar de vuelo,sobrecargo
+35-1011|Chef|chef,jefe de cocina
+35-2014|Cocinero/a|cocinero,cocinera,cocina
+35-3031|Mesero/a|mesero,mesera,camarero,camarera,garzon,garzona,mozo
+35-3011|Bartender|barman,cantinero,bar
+35-3023|Barista o personal de comida rápida|barista,comida rapida,cafeteria
+35-9021|Lavaplatos|copero,friegaplatos
+51-3011|Panadero/a|panadero,panadera,pastelero,pastelera,panaderia
+47-2111|Electricista|electricidad
+47-2152|Gasfíter o plomero/a|gasfiter,plomero,plomera,fontanero,fontanera
+47-2031|Carpintero/a|carpintero,carpintera,carpinteria,mueblista
+47-2061|Obrero/a de construcción|obrero,obrera,construccion,albañil,jornal,peon
+47-2141|Pintor/a de construcción|pintor,pintora
+47-1011|Jefe/a de obra|capataz,constructor civil,maestro de obra
+47-2073|Operador/a de maquinaria pesada|maquinaria pesada,excavadora,retroexcavadora
+47-2231|Instalador/a de paneles solares|paneles solares,energia solar
+49-3023|Mecánico/a automotriz|mecanico,mecanica,taller
+49-9021|Técnico/a en climatización|aire acondicionado,refrigeracion,climatizacion
+49-9071|Mantención general|mantenimiento,mantencion,maestro chasquilla
+49-9041|Mecánico/a industrial|mantenimiento industrial
+51-4121|Soldador/a|soldador,soldadora,soldadura
+51-6031|Costurero/a|costurera,modista,confeccion
+51-9061|Inspector/a de calidad|control de calidad,inspector
+37-2011|Aseador/a de edificios|aseo,limpieza,auxiliar de aseo,conserje
+37-2012|Trabajador/a de casa particular o mucama|empleada domestica,nana,asesora del hogar,limpiadora,mucama
+37-3011|Jardinero/a|jardinero,jardinera,jardineria,paisajismo
+45-2092|Trabajador/a agrícola|agricultor,campesino,temporero,temporera,agricultura,campo
+33-3051|Policía|carabinero,carabinera,policia,detective
+33-2011|Bombero/a|bombero,bombera
+33-9032|Guardia de seguridad|guardia,vigilante,seguridad
+39-5012|Peluquero/a|peluquero,peluquera,estilista,barbero,barberia
+39-5092|Manicurista|manicure,uñas
+39-9011|Cuidador/a de niños|niñera,nana de niños,canguro
+39-9031|Entrenador/a personal|entrenador,entrenadora,personal trainer,fitness,gimnasio
+27-2022|Entrenador/a deportivo/a|director tecnico,coach deportivo,futbol
+31-9011|Masajista|masajes,masoterapeuta

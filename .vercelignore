@@ -1,0 +1,8 @@
+*
+!index.html
+!app.js
+!tarjeta.js
+!datos
+datos/*
+!datos/datos.js
+!fondo.js

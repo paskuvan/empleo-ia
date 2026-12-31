@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>¿La IA me quitará el trabajo?</title>
+<meta name="claude:search" content="Buscador en español para saber cuánto de un trabajo ya está al alcance de la IA o de los robots. La persona escribe su profesión y ve una figura de 100 bloques que se desarma según el porcentaje, las tareas expuestas y las que siguen siendo humanas, ve el sueldo mediano en Chile puede comparar dos trabajos y descargar una imagen con su resultado. Fondo amarillo, bloques de colores.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="Escribe tu profesión y mira cuánto de tu trabajo ya está al alcance de la IA o de los robots, con datos públicos.">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="es_CL">
+<meta property="og:title" content="¿La IA me quitará el trabajo?">
+<meta property="og:description" content="Escribe tu profesión y mira cuánto de tu trabajo ya está al alcance de la IA o de los robots.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400..800&display=swap">
+<style>
+:root{--sol:#ffc52b;--sol2:#ffd666;--tinta:#1c1410;--ia:#1c1410;--rob:#d92f16;--papel:#fff8e6;--verde:#17734a}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth}
+body{margin:0;color-scheme:light;background:var(--sol);color:var(--tinta);font:17px/1.5 'Bricolage Grotesque',system-ui,sans-serif;overflow-x:clip;position:relative}
+#fondo{position:absolute;top:0;left:0;width:100%;pointer-events:none}
+nav,#portada{position:relative;z-index:1}
+nav [data-menos],nav [data-menos]:hover{background:none;color:inherit;font:inherit;font-weight:700;padding:10px 0}
+#pausa{margin-left:auto;background:none;color:inherit;font-size:15px;padding:10px 0;text-decoration:underline;text-underline-offset:4px}
+.banda{padding:clamp(28px,4vw,60px) max(16px,calc((100vw - 1180px)/2),4vw)}
+nav{display:flex;flex-wrap:wrap;gap:4px 24px;padding:12px max(16px,calc((100vw - 1180px)/2),4vw) 0}
+nav a{padding:10px 0;font-weight:700;color:inherit;text-underline-offset:4px}
+nav a:not(:hover){text-decoration:none}
+h1,h2,h3,p,ul,ol{margin:0}
+h1,h2{line-height:1.05;font-weight:800;letter-spacing:-.025em;text-wrap:balance}
+h1{font-size:clamp(34px,5vw,52px)}
+h2{font-size:clamp(27px,3.4vw,38px)}
+h3{font-size:19px;line-height:1.25}
+#portada{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:16px 40px;align-items:end;padding-top:20px;padding-bottom:0;position:relative}
+#portada::after{content:"";position:absolute;inset:auto 0 0;height:74px;background:#f0a913;z-index:0}
+#portada>*{position:relative;z-index:1}
+.texto{align-self:center;padding-bottom:108px}
+.texto>p{margin-top:14px;max-width:44ch}
+form{position:relative;margin-top:24px}
+form label{display:block;font-weight:700;margin-bottom:6px}
+.campo{display:flex;background:#fff;border:3px solid var(--tinta);border-radius:14px;padding:5px}
+input{flex:1;border:0;background:none;font:700 20px 'Bricolage Grotesque',sans-serif;color:var(--tinta);padding:10px 12px;outline:0;width:100%}
+input::placeholder{color:#75695c;opacity:1}
+.campo:focus-within{box-shadow:0 0 0 4px #fff}
+button,.boton{font:700 16px 'Bricolage Grotesque',sans-serif;min-height:44px;padding:10px 18px;border:0;border-radius:10px;background:var(--tinta);color:#fff;cursor:pointer;text-decoration:none;display:inline-flex;align-items:center}
+button:hover,.boton:hover{background:#43332a}
+:is(button,a,.boton,li):focus-visible{outline:3px solid #fff;outline-offset:2px;box-shadow:0 0 0 6px var(--tinta)}
+.lista{position:absolute;z-index:9;inset:calc(100% + 6px) 0 auto;margin:0;padding:6px;list-style:none;background:#fff;border:3px solid var(--tinta);border-radius:14px;max-height:310px;overflow:auto}
+.lista li{padding:10px 12px;border-radius:8px;cursor:pointer;font-weight:500}
+.lista li[aria-selected=true],.lista li:hover{background:var(--sol2)}
+.lista .nada{cursor:default;background:none!important;font-weight:400}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+.chips button{background:var(--papel);color:var(--tinta);padding:8px 14px}
+.chips button:hover{background:#fff}
+#figura{margin:0}
+#figura svg{display:block;width:100%;height:auto;max-height:640px;overflow:visible}
+#figura .b{transition:transform .9s cubic-bezier(.5,0,.2,1)}
+#resultado{background:var(--papel)}
+.cab{display:grid;grid-template-columns:auto minmax(0,1fr);gap:8px 32px;align-items:center}
+.num{font-size:clamp(76px,13vw,152px);line-height:.85;font-weight:800;letter-spacing:-.05em;font-variant-numeric:tabular-nums}
+.rob{color:var(--rob)}
+.cab p{margin-top:10px;max-width:58ch}
+.barras{display:grid;gap:12px;margin-top:30px}
+.fila{display:grid;grid-template-columns:150px minmax(0,1fr) 52px;gap:14px;align-items:center;font-weight:700}
+.riel{height:24px;background:#eadfc4;border-radius:5px;overflow:hidden}
+.riel i{display:block;height:100%;background:var(--ia);transition:width .7s}
+.riel i.r{background:var(--rob)}
+.sueldo{margin-top:34px;padding:20px 24px;background:var(--sol);border-radius:14px;display:grid;grid-template-columns:auto minmax(0,1fr);gap:4px 28px;align-items:center}
+.sueldo h3,.sueldo:not(:has(strong)) p{grid-column:1/-1}
+.sueldo strong{font-size:clamp(34px,5vw,52px);line-height:1;font-weight:800;letter-spacing:-.03em}
+.paga{margin-top:12px}
+.tareas{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,290px),1fr));gap:30px 44px;margin-top:38px}
+.tareas ul{list-style:none;padding:0;margin-top:8px}
+.tareas li{padding:10px 0;border-top:2px solid #e2d5b5}
+.acc{display:flex;flex-wrap:wrap;gap:10px;margin-top:32px;align-items:center}
+.claro{background:none;box-shadow:inset 0 0 0 3px var(--tinta);color:var(--tinta)}
+.claro:hover{background:#eadfc4}
+#comparar{background:var(--tinta);color:var(--papel)}
+#comparar form{max-width:560px}
+#comparar .campo{border-color:#fff}
+#comparar .lista,#comparar input{color:var(--tinta)}
+.duo{display:grid;gap:26px;margin-top:30px}
+.duo h3{margin-bottom:8px}
+#comparar .riel{background:#43362e}
+#comparar .riel i{background:var(--sol)}
+#comparar .riel i.r{background:#ff6a4d}
+.rank{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:40px 56px}
+.rank ol{list-style:none;padding:0;margin-top:14px}
+.rank button{width:100%;display:grid;grid-template-columns:66px minmax(0,1fr) auto;gap:10px;text-align:left;background:none;color:inherit;border-radius:0;border-top:2px solid #d99a10;padding:10px 0}
+.rank button:hover{background:var(--sol2)}
+.rank b{font-size:24px;line-height:1;font-weight:800;font-variant-numeric:tabular-nums}
+.rank small{font-size:14px;font-weight:500}
+.rank p{margin-top:8px}
+#ranking{grid-template-columns:repeat(auto-fit,minmax(min(100%,440px),1fr))}
+.rank .ver{grid-column:1/-1;margin:0}
+.rank .ver button{width:auto;display:inline-flex;background:var(--tinta);color:#fff;border:0;border-radius:10px;padding:10px 18px}
+.rank .ver button:hover{background:#43332a}
+#metodo{background:var(--papel)}
+#metodo div{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:24px 44px;margin-top:20px}
+#metodo h3{margin-bottom:6px}
+#metodo a{color:inherit;overflow-wrap:anywhere}
+footer{font-size:14px}
+dialog{border:0;border-radius:18px;padding:0;background:var(--papel);color:var(--tinta);width:min(440px,calc(100vw - 32px));max-height:calc(100dvh - 32px)}
+dialog>div{padding:22px}dialog::backdrop{background:#1c1410cc}
+dialog h2{font-size:28px}dialog img{display:block;width:auto;max-width:100%;height:auto;max-height:56dvh;margin:14px auto 0;border-radius:10px}
+dialog p{margin-top:12px;font-size:15px}dialog .acc{margin-top:14px}button:disabled{opacity:.45;cursor:default}
+#dmenos{width:min(560px,calc(100vw - 32px))}#dmenos>div{padding:0 22px 22px}
+.tapa{position:sticky;top:0;display:flex;justify-content:space-between;align-items:center;gap:16px;padding:18px 0 10px;background:var(--papel)}
+.rank .tapa button{display:inline-flex;flex:none;width:auto;background:var(--tinta);color:#fff;border:0;border-radius:10px;padding:10px 18px}
+.rank .tapa button:hover{background:#43332a}
+[hidden]{display:none!important}
+@media(max-width:700px){
+#portada{grid-template-columns:minmax(0,1fr)}.texto{padding-bottom:0}
+#figura svg{max-height:380px}nav{column-gap:16px}
+.cab,.sueldo{grid-template-columns:minmax(0,1fr)}.fila{grid-template-columns:92px minmax(0,1fr) 46px;gap:10px}
+input{font-size:17px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+<canvas id="fondo" aria-hidden="true"></canvas>
+<nav aria-label="Secciones"><a href="#ranking">Más expuestos</a><button type="button" data-menos aria-haspopup="dialog">Menos expuestos</button><a href="#comparar">Comparar</a><a href="#metodo">De dónde salen los datos</a><button id="pausa" type="button">Pausar fondo</button></nav>
+
+<header class="banda" id="portada">
+  <div class="texto">
+    <h1>¿La IA me quitará el trabajo?</h1>
+    <p>Esta persona está hecha de 100 bloques, uno por cada 1% de su trabajo. Escribe el tuyo y mira cuántos ya están al alcance de una máquina.</p>
+    <form id="f1" autocomplete="off">
+      <label for="q1">Mi trabajo es</label>
+      <div class="campo"><input id="q1" role="combobox" aria-expanded="false" aria-controls="l1" aria-autocomplete="list" placeholder="enfermera, chofer…"><button>Ver</button></div>
+      <ul class="lista" id="l1" role="listbox" hidden></ul>
+    </form>
+    <div class="chips" id="chips"></div>
+  </div>
+  <figure id="figura"></figure>
+</header>
+
+<main>
+<section class="banda" id="resultado" aria-live="polite"></section>
+<section class="banda" id="comparar">
+  <h2>Compáralo con otro trabajo</h2>
+  <form id="f2" autocomplete="off">
+    <label for="q2">Comparar con</label>
+    <div class="campo"><input id="q2" role="combobox" aria-expanded="false" aria-controls="l2" aria-autocomplete="list" placeholder="electricista, abogada…"><button>Comparar</button></div>
+    <ul class="lista" id="l2" role="listbox" hidden></ul>
+  </form>
+  <div class="duo" id="duo"></div>
+</section>
+<section class="banda rank" id="ranking">
+  <div><h2>Los más expuestos</h2><p>Rojo es robots, negro es IA. A la derecha, el sueldo líquido mediano en Chile.</p><ol id="mas"></ol></div>
+  <div><h2>Poco expuestos y bien pagados</h2><p>Menos de 15% expuesto y sueldo sobre la mediana nacional.</p><ol id="ir"></ol></div>
+  <p class="ver"><button type="button" data-menos aria-haspopup="dialog">Ver los menos expuestos</button></p>
+</section>
+<section class="banda" id="metodo">
+  <h2>De dónde salen los datos</h2>
+  <div>
+    <section><h3>IA</h3><p>«Exposición observada» del <a href="https://www.anthropic.com/research/labor-market-impacts">estudio de impacto laboral de Anthropic</a>: qué parte de las tareas de cada ocupación ya aparece en el uso real de Claude en el trabajo. Las tareas automatizadas cuentan completas; las que la IA solo apoya, la mitad. Un 0% indica uso muy bajo, no imposibilidad.</p></section>
+    <section><h3>Robots</h3><p>Datos de <a href="https://www.anthropic.com/research/what-work-can-robots-do">What work can robots do?</a>: porcentaje del tiempo dedicado a tareas físicas que algún robot ya hace fuera de una jaula industrial. Que exista el robot no significa que tu empresa lo tenga.</p></section>
+    <section><h3>Sueldos</h3><p>Cálculo propio con la base pública de la <a href="https://observatorio.ministeriodesarrollosocial.gob.cl/encuesta-casen-2024">encuesta Casen 2024</a>: ingreso líquido mensual de la ocupación principal, en personas que trabajan 30 horas o más por semana. Es la mediana, redondeada a $10.000, en pesos de entonces (noviembre de 2024 a febrero de 2025). Con menos de 60 casos no la usamos.</p><p style="margin-top:10px">Para 15 trabajos usamos otra fuente oficial, en sueldo bruto: <a href="https://www.mifuturo.cl/buscador-de-estadisticas-por-carrera/">MiFuturo</a>, del Ministerio de Educación (pesos de septiembre de 2026), y la <a href="https://www.pjud.cl/docs/download/78254">escala del Poder Judicial</a> para jueces.</p></section>
+    <section><h3>Lo que no dice</h3><p>No predice despidos. Un trabajo expuesto puede cambiar sin desaparecer. Las ocupaciones y sus tareas se describen según Estados Unidos (O*NET), así que en Chile pueden variar. Solo los sueldos son chilenos.</p></section>
+  </div>
+</section>
+</main>
+<footer class="banda"><p>Datos: Anthropic Economic Index (CC BY) y O*NET, del Departamento de Trabajo de EE. UU. (CC BY 4.0), traducidos y resumidos al español. Sueldos: Casen 2024, Ministerio de Desarrollo Social y Familia; MiFuturo, Ministerio de Educación; y Poder Judicial de Chile. Proyecto independiente, sin relación con Anthropic. O*NET® es marca de USDOL/ETA, que no ha aprobado ni probado estas modificaciones.</p></footer>
+
+<dialog id="dialogo" aria-labelledby="tt">
+  <div><h2 id="tt">Tu imagen</h2><img id="vista" alt="" width="1080" height="1350" hidden>
+  <p id="aviso" role="status"></p>
+  <div class="acc"><button id="bajar">Descargar imagen</button><button class="claro" id="cerrar">Cerrar</button></div></div>
+</dialog>
+
+<dialog id="dmenos" aria-labelledby="tm">
+  <div class="rank"><div><div class="tapa"><h2 id="tm">Los menos expuestos</h2><button type="button" id="cerrarmenos">Cerrar</button></div>
+  <p>Ni la IA ni los robots cubren mucho de estos trabajos. A la derecha, el sueldo mediano en Chile. Elige uno para ver su ficha.</p><ol id="menos"></ol></div></div>
+</dialog>
+
+<script src="datos/datos.js"></script>
+<script src="tarjeta.js"></script>
+<script src="app.js"></script>
+<script src="fondo.js"></script>
+</body>
+</html>
