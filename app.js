@@ -103,7 +103,7 @@ const dibujar = d => { $('figura').innerHTML = svgFigura(d); };
 
 // ---------- Resultado ----------
 const barra = (txt, v, r) => `<div class="fila"><span>${txt}</span><span class="riel"><i class="${r ? 'r' : ''}" style="width:${v}%"></i></span><span>${v}%</span></div>`;
-const barras = d => barra('IA', d.ia) + barra('Robots', d.rob, 1);
+const barras = d => barra('IA<small>tareas de computador</small>', d.ia) + barra('Robots<small>tareas físicas</small>', d.rob, 1);
 const lista = (t, a) => a && a.length ? `<section><h3>${t}</h3><ul>${a.map(x => `<li>${esc(x)}</li>`).join('')}</ul></section>` : '';
 
 function sueldo(d) {

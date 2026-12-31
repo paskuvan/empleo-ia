@@ -65,6 +65,7 @@ button:hover,.boton:hover{background:#43332a}
 .rob{color:var(--rob)}
 .cab p{margin-top:10px;max-width:58ch}
 .barras{display:grid;gap:12px;margin-top:30px}
+.fila small{display:block;font-size:14px;font-weight:500;line-height:1.25}
 .fila{display:grid;grid-template-columns:150px minmax(0,1fr) 52px;gap:14px;align-items:center;font-weight:700}
 .riel{height:24px;background:#eadfc4;border-radius:5px;overflow:hidden}
 .riel i{display:block;height:100%;background:var(--ia);transition:width .7s}
@@ -116,7 +117,7 @@ dialog p{margin-top:12px;font-size:15px}dialog .acc{margin-top:14px}button:disab
 @media(max-width:700px){
 #portada{grid-template-columns:minmax(0,1fr)}.texto{padding-bottom:0}
 #figura svg{max-height:380px}nav{column-gap:16px}
-.cab,.sueldo{grid-template-columns:minmax(0,1fr)}.fila{grid-template-columns:92px minmax(0,1fr) 46px;gap:10px}
+.cab,.sueldo{grid-template-columns:minmax(0,1fr)}.fila{grid-template-columns:104px minmax(0,1fr) 46px;gap:10px}
 input{font-size:17px}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
 </style>
@@ -151,15 +152,15 @@ input{font-size:17px}}
   <div class="duo" id="duo"></div>
 </section>
 <section class="banda rank" id="ranking">
-  <div><h2>Los más expuestos</h2><p>Rojo es robots, negro es IA. A la derecha, el sueldo líquido mediano en Chile.</p><ol id="mas"></ol></div>
+  <div><h2>Los más expuestos</h2><p>En rojo, robots (tareas físicas); en negro, IA (tareas de computador). A la derecha, el sueldo líquido mediano en Chile.</p><ol id="mas"></ol></div>
   <div><h2>Poco expuestos y bien pagados</h2><p>Menos de 15% expuesto y sueldo sobre la mediana nacional.</p><ol id="ir"></ol></div>
   <p class="ver"><button type="button" data-menos aria-haspopup="dialog">Ver los menos expuestos</button></p>
 </section>
 <section class="banda" id="metodo">
   <h2>De dónde salen los datos</h2>
   <div>
-    <section><h3>IA</h3><p>«Exposición observada» del <a href="https://www.anthropic.com/research/labor-market-impacts">estudio de impacto laboral de Anthropic</a>: qué parte de las tareas de cada ocupación ya aparece en el uso real de Claude en el trabajo. Las tareas automatizadas cuentan completas; las que la IA solo apoya, la mitad. Un 0% indica uso muy bajo, no imposibilidad.</p></section>
-    <section><h3>Robots</h3><p>Datos de <a href="https://www.anthropic.com/research/what-work-can-robots-do">What work can robots do?</a>: porcentaje del tiempo dedicado a tareas físicas que algún robot ya hace fuera de una jaula industrial. Que exista el robot no significa que tu empresa lo tenga.</p></section>
+    <section><h3>IA (tareas de computador)</h3><p>«Exposición observada» del <a href="https://www.anthropic.com/research/labor-market-impacts">estudio de impacto laboral de Anthropic</a>: qué parte de las tareas de cada ocupación ya aparece en el uso real de Claude en el trabajo. Las tareas automatizadas cuentan completas; las que la IA solo apoya, la mitad. Un 0% indica uso muy bajo, no imposibilidad.</p></section>
+    <section><h3>Robots (tareas físicas)</h3><p>Datos de <a href="https://www.anthropic.com/research/what-work-can-robots-do">What work can robots do?</a>: porcentaje del tiempo dedicado a tareas físicas que algún robot ya hace fuera de una jaula industrial. Que exista el robot no significa que tu empresa lo tenga.</p></section>
     <section><h3>Sueldos</h3><p>Cálculo propio con la base pública de la <a href="https://observatorio.ministeriodesarrollosocial.gob.cl/encuesta-casen-2024">encuesta Casen 2024</a>: ingreso líquido mensual de la ocupación principal, en personas que trabajan 30 horas o más por semana. Es la mediana, redondeada a $10.000, en pesos de entonces (noviembre de 2024 a febrero de 2025). Con menos de 60 casos no la usamos.</p><p style="margin-top:10px">Para 15 trabajos usamos otra fuente oficial, en sueldo bruto: <a href="https://www.mifuturo.cl/buscador-de-estadisticas-por-carrera/">MiFuturo</a>, del Ministerio de Educación (pesos de septiembre de 2026), y la <a href="https://www.pjud.cl/docs/download/78254">escala del Poder Judicial</a> para jueces.</p></section>
     <section><h3>Lo que no dice</h3><p>No predice despidos. Un trabajo expuesto puede cambiar sin desaparecer. Las ocupaciones y sus tareas se describen según Estados Unidos (O*NET), así que en Chile pueden variar. Solo los sueldos son chilenos.</p></section>
   </div>
