@@ -298,6 +298,7 @@ function planear() {
     || (hay ? '<li>Ninguno de los trabajos cercanos tiene un sueldo mayor que podamos comparar con el tuyo. Prueba con otra prioridad.</li>' : '');
 }
 document.querySelectorAll('[data-meta]').forEach(b => { b.onclick = () => { meta = b.dataset.meta; planear(); }; });
+$('vermetodo').onclick = () => { $('metodo-plan').open = true; };
 $('copiarplan').onclick = async e => {
   const b = e.currentTarget, d = actual;
   const txt = [`Mi plan de reconversión desde ${d.n} (${max(d)}% expuesto):`, ...elegidos(d).map((c, i) =>

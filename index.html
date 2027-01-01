@@ -48,7 +48,7 @@ input::placeholder{color:#75695c;opacity:1}
 .campo:focus-within{box-shadow:0 0 0 4px #fff}
 button,.boton{font:700 16px 'Bricolage Grotesque',sans-serif;min-height:44px;padding:10px 18px;border:0;border-radius:10px;background:var(--tinta);color:#fff;cursor:pointer;text-decoration:none;display:inline-flex;align-items:center}
 button:hover,.boton:hover{background:#43332a}
-:is(button,a,.boton,li):focus-visible{outline:3px solid #fff;outline-offset:2px;box-shadow:0 0 0 6px var(--tinta)}
+:is(button,a,.boton,li,summary):focus-visible{outline:3px solid #fff;outline-offset:2px;box-shadow:0 0 0 6px var(--tinta)}
 .lista{position:absolute;z-index:9;inset:calc(100% + 6px) 0 auto;margin:0;padding:6px;list-style:none;background:#fff;border:3px solid var(--tinta);border-radius:14px;max-height:310px;overflow:auto}
 .lista li{padding:10px 12px;border-radius:8px;cursor:pointer;font-weight:500}
 .lista li[aria-selected=true],.lista li:hover{background:var(--sol2)}
@@ -113,8 +113,15 @@ button:hover,.boton:hover{background:#43332a}
 .rank .ver button{width:auto;display:inline-flex;background:var(--tinta);color:#fff;border:0;border-radius:10px;padding:10px 18px}
 .rank .ver button:hover{background:#43332a}
 #metodo{background:var(--papel)}
-#metodo div{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:24px 44px;margin-top:20px}
-#metodo h3{margin-bottom:6px}
+#metodo>div{margin-top:20px;border-bottom:2px solid #e2d5b5}
+#metodo details{border-top:2px solid #e2d5b5}
+#metodo summary{display:flex;justify-content:space-between;align-items:center;gap:16px;padding:16px 0;cursor:pointer;list-style:none}
+#metodo summary::-webkit-details-marker{display:none}
+#metodo summary::after{content:"";flex:none;width:11px;height:11px;margin:0 6px;border:solid var(--tinta);border-width:0 3px 3px 0;transform:translateY(-3px) rotate(45deg);transition:transform .2s}
+#metodo details[open] summary::after{transform:translateY(3px) rotate(225deg)}
+#metodo summary:hover h3{text-decoration:underline;text-underline-offset:4px}
+#metodo details p{max-width:75ch}
+#metodo details>p:last-child{padding-bottom:22px}
 #metodo a{color:inherit;overflow-wrap:anywhere}
 footer{font-size:14px}
 dialog{border:0;border-radius:18px;padding:0;background:var(--papel);color:var(--tinta);width:min(440px,calc(100vw - 32px));max-height:calc(100dvh - 32px)}
@@ -160,7 +167,7 @@ input{font-size:17px}}
   <div id="metas" role="group" aria-label="Qué te importa más"><button type="button" data-meta="corto" aria-pressed="true">Cambio más corto</button><button type="button" data-meta="sueldo" aria-pressed="false">Ganar más</button><button type="button" data-meta="seguro" aria-pressed="false">Menos expuesto</button></div>
   <ul id="caminos" aria-live="polite"></ul>
   <div class="acc"><button type="button" id="copiarplan">Copiar mi plan</button></div>
-  <p class="nota">Es una orientación para explorar, no una garantía de empleo. Confirma los requisitos antes de decidir. <a href="#metodo" style="color:inherit">Cómo los elegimos</a></p>
+  <p class="nota">Es una orientación para explorar, no una garantía de empleo. Confirma los requisitos antes de decidir. <a href="#metodo" id="vermetodo" style="color:inherit">Cómo los elegimos</a></p>
 </section>
 <section class="banda" id="comparar">
   <h2>Compáralo con otro trabajo</h2>
@@ -179,11 +186,11 @@ input{font-size:17px}}
 <section class="banda" id="metodo">
   <h2>De dónde salen los datos</h2>
   <div>
-    <section><h3>IA (tareas de computador)</h3><p>«Exposición observada» del <a href="https://www.anthropic.com/research/labor-market-impacts">estudio de impacto laboral de Anthropic</a>: qué parte de las tareas de cada ocupación ya aparece en el uso real de Claude en el trabajo. Las tareas automatizadas cuentan completas; las que la IA solo apoya, la mitad. Un 0% indica uso muy bajo, no imposibilidad.</p></section>
-    <section><h3>Robots (tareas físicas)</h3><p>Datos de <a href="https://www.anthropic.com/research/what-work-can-robots-do">What work can robots do?</a>: porcentaje del tiempo dedicado a tareas físicas que algún robot ya hace fuera de una jaula industrial. Que exista el robot no significa que tu empresa lo tenga.</p></section>
-    <section><h3>Sueldos</h3><p>Cálculo propio con la base pública de la <a href="https://observatorio.ministeriodesarrollosocial.gob.cl/encuesta-casen-2024">encuesta Casen 2024</a>: ingreso líquido mensual de la ocupación principal, en personas que trabajan 30 horas o más por semana. Es la mediana, redondeada a $10.000, en pesos de entonces (noviembre de 2024 a febrero de 2025). Con menos de 60 casos no la usamos.</p><p style="margin-top:10px">Para 15 trabajos usamos otra fuente oficial, en sueldo bruto: <a href="https://www.mifuturo.cl/buscador-de-estadisticas-por-carrera/">MiFuturo</a>, del Ministerio de Educación (pesos de septiembre de 2026), y la <a href="https://www.pjud.cl/docs/download/78254">escala del Poder Judicial</a> para jueces.</p></section>
-    <section><h3>Trabajos para cambiarte</h3><p>Comparamos 43 habilidades y conocimientos de O*NET y sus ocupaciones relacionadas. Solo aparecen trabajos al menos 10 puntos menos expuestos. Las habilidades y el nivel de estudios describen a Estados Unidos.</p><p style="margin-top:10px">Los títulos y licencias son los de Chile. Cuando los revisamos en una norma o página oficial (enero de 2027), la tarjeta la enlaza; si no, lo dice. Son resúmenes: no incluyen todas las exigencias, las normas cambian y cada empleador puede pedir más.</p></section>
-    <section><h3>Lo que no dice</h3><p>No predice despidos. Un trabajo expuesto puede cambiar sin desaparecer. Las ocupaciones y sus tareas se describen según Estados Unidos (O*NET), así que en Chile pueden variar. Solo los sueldos son chilenos.</p></section>
+    <details><summary><h3>IA (tareas de computador)</h3></summary><p>«Exposición observada» del <a href="https://www.anthropic.com/research/labor-market-impacts">estudio de impacto laboral de Anthropic</a>: qué parte de las tareas de cada ocupación ya aparece en el uso real de Claude en el trabajo. Las tareas automatizadas cuentan completas; las que la IA solo apoya, la mitad. Un 0% indica uso muy bajo, no imposibilidad.</p></details>
+    <details><summary><h3>Robots (tareas físicas)</h3></summary><p>Datos de <a href="https://www.anthropic.com/research/what-work-can-robots-do">What work can robots do?</a>: porcentaje del tiempo dedicado a tareas físicas que algún robot ya hace fuera de una jaula industrial. Que exista el robot no significa que tu empresa lo tenga.</p></details>
+    <details><summary><h3>Sueldos</h3></summary><p>Cálculo propio con la base pública de la <a href="https://observatorio.ministeriodesarrollosocial.gob.cl/encuesta-casen-2024">encuesta Casen 2024</a>: ingreso líquido mensual de la ocupación principal, en personas que trabajan 30 horas o más por semana. Es la mediana, redondeada a $10.000, en pesos de entonces (noviembre de 2024 a febrero de 2025). Con menos de 60 casos no la usamos.</p><p style="margin-top:10px">Para 15 trabajos usamos otra fuente oficial, en sueldo bruto: <a href="https://www.mifuturo.cl/buscador-de-estadisticas-por-carrera/">MiFuturo</a>, del Ministerio de Educación (pesos de septiembre de 2026), y la <a href="https://www.pjud.cl/docs/download/78254">escala del Poder Judicial</a> para jueces.</p></details>
+    <details id="metodo-plan"><summary><h3>Trabajos para cambiarte</h3></summary><p>Comparamos 43 habilidades y conocimientos de O*NET y sus ocupaciones relacionadas. Solo aparecen trabajos al menos 10 puntos menos expuestos. Las habilidades y el nivel de estudios describen a Estados Unidos.</p><p style="margin-top:10px">Los títulos y licencias son los de Chile. Cuando los revisamos en una norma o página oficial (enero de 2027), la tarjeta la enlaza; si no, lo dice. Son resúmenes: no incluyen todas las exigencias, las normas cambian y cada empleador puede pedir más.</p></details>
+    <details><summary><h3>Lo que no dice</h3></summary><p>No predice despidos. Un trabajo expuesto puede cambiar sin desaparecer. Las ocupaciones y sus tareas se describen según Estados Unidos (O*NET), así que en Chile pueden variar. Solo los sueldos son chilenos.</p></details>
   </div>
 </section>
 </main>
