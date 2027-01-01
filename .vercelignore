@@ -5,5 +5,6 @@
 !datos
 datos/*
 !datos/datos.js
+!datos/caminos.js
 !fondo.js
 !compartir.png
