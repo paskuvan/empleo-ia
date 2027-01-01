@@ -3,6 +3,7 @@ const D = window.DATOS;
 const $ = id => document.getElementById(id);
 const limpia = s => s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').trim();
 const esc = s => s.replace(/[&<>"']/g, c => `&#${c.charCodeAt(0)};`);
+const CAMINOS = window.CAMINOS || {}, NORMAS = window.NORMAS || {};
 const max = d => Math.max(d.ia, d.rob);
 const esRob = d => d.rob > d.ia;
 const porId = id => D.find(d => d.id === id);
@@ -236,7 +237,7 @@ function mostrar(d, deslizar) {
     <div class="barras">${barras(d)}</div>
     ${sueldo(d)}
     <div class="tareas">${lista('Donde ya se usa IA', d.t.ia)}${lista('Lo que algún robot ya puede hacer', d.t.rob)}${lista('Donde casi no hay máquinas todavía', d.t.hum)}</div>
-    ${cerca.length ? `<div class="acc"><b>Trabajos del mismo rubro, menos expuestos:</b>${cerca.map(x => `<button class="claro" data-id="${x.id}">${esc(x.n)}, ${max(x)}%</button>`).join('')}</div>` : ''}
+    ${cerca.length && !CAMINOS[d.id] ? `<div class="acc"><b>Trabajos del mismo rubro, menos expuestos:</b>${cerca.map(x => `<button class="claro" data-id="${x.id}">${esc(x.n)}, ${max(x)}%</button>`).join('')}</div>` : ''}
     <div class="acc"><button id="imagen">Crear imagen</button><button class="claro" id="copiar">Copiar mi resultado</button><a class="boton claro" target="_blank" rel="noopener" href="https://x.com/intent/post?text=${encodeURIComponent(msj)}${enlace && `&url=${encodeURIComponent(enlace)}`}">Publicar en X</a></div>`;
   $('imagen').onclick = () => abrirTarjeta(d);
   $('copiar').onclick = async e => {
@@ -245,12 +246,68 @@ function mostrar(d, deslizar) {
     catch { b.textContent = 'No se pudo copiar'; }
     setTimeout(() => { b.textContent = 'Copiar mi resultado'; }, 1800);
   };
+  planear();
   comparar();
   if (deslizar) animar(d);
   // En el teléfono el resultado queda bajo el buscador: se baja hasta él cuando el teclado ya se cerró.
   if (deslizar && telefono.matches) setTimeout(() => $('figura').scrollIntoView(), 300);
   else if (deslizar) $('portada').scrollIntoView();
 }
+
+// ---------- Plan de reconversión: trabajos cercanos y menos expuestos ----------
+let meta = 'corto';
+// Solo se restan sueldos líquidos de Casen; los brutos no son comparables.
+const alza = (d, x) => d.y && x.y ? x.y[1] - d.y[1] : null;
+const ORDEN = {
+  corto: (d, c) => c.p,
+  sueldo: (d, c) => alza(d, c.x) > 0 ? c.p + alza(d, c.x) / d.y[1] : null,
+  seguro: (d, c) => c.p + (max(d) - max(c.x)) / 50,
+};
+function elegidos(d) {
+  return (CAMINOS[d.id] || []).map(c => ({ ...c, x: porId(c.id) })).map(c => [ORDEN[meta](d, c), c])
+    .filter(v => v[0] !== null).sort((a, b) => b[0] - a[0]).slice(0, 3).map(v => v[1]);
+}
+function textoSueldo(d, x) {
+  if (x.o) return `${pesos(x.o.p[1])} bruto, no comparable con los líquidos`;
+  if (!x.y) return 'Sin dato de sueldo confiable';
+  const dif = alza(d, x), cifra = `${pesos(x.y[1])} líquido`;
+  return dif === null ? cifra : Math.abs(dif) < 2e4 ? `${cifra}, similar al tuyo` : `${cifra}, ${pesos(Math.abs(dif))} ${dif > 0 ? 'más' : 'menos'}`;
+}
+const estudios = c => c.r || (c.z > 0 ? 'Suele pedir más estudios que tu trabajo actual' : 'Suele pedir un nivel de estudios similar o menor');
+function fuente(c) {
+  if (!c.r) return '';
+  const n = NORMAS[c.id];
+  return n ? `<dd class="fuente">Fuente: <a target="_blank" rel="noopener" href="${esc(n[1])}">${esc(n[0])}</a></dd>`
+    : '<dd class="fuente">Referencia nuestra, sin fuente oficial</dd>';
+}
+function planear() {
+  const d = actual, hay = !!CAMINOS[d.id], tres = elegidos(d);
+  $('metas').hidden = !hay;
+  $('copiarplan').hidden = !tres.length;
+  $('planintro').textContent = hay ? `Trabajos parecidos al de ${d.n} y al menos 10 puntos menos expuestos.`
+    : max(d) < 20 ? `${d.n} ya está entre los trabajos poco expuestos, así que no te sugerimos un cambio.`
+    : `No encontramos un trabajo lo bastante parecido a ${d.n} y menos expuesto entre los ${D.length} del sitio. Preferimos decirlo antes que sugerir uno forzado.`;
+  document.querySelectorAll('[data-meta]').forEach(b => b.setAttribute('aria-pressed', b.dataset.meta === meta));
+  $('caminos').innerHTML = tres.map(c => `<li><h3>${esc(c.x.n)}</h3>
+    <p class="baja"><b>${max(d)}%</b> <span aria-hidden="true">→</span><span class="oculto"> baja a </span> <b>${max(c.x)}%</b> <small>expuesto</small></p>
+    <dl><dt>Sueldo</dt><dd>${textoSueldo(d, c.x)}</dd>
+    ${c.si.length ? `<dt>Lo que ya trae tu trabajo</dt><dd>${esc(c.si.join(', '))}</dd>` : ''}
+    <dt>Lo que tendrías que reforzar</dt><dd>${c.no.length ? esc(c.no.join(', ')) : 'Nada muy por encima de lo que ya haces'}</dd>
+    <dt>Requisitos</dt><dd>${esc(estudios(c))}</dd>${fuente(c)}</dl>
+    <button class="claro" data-id="${c.id}" aria-label="Ver ficha de ${esc(c.x.n)}">Ver ficha</button></li>`).join('')
+    || (hay ? '<li>Ninguno de los trabajos cercanos tiene un sueldo mayor que podamos comparar con el tuyo. Prueba con otra prioridad.</li>' : '');
+}
+document.querySelectorAll('[data-meta]').forEach(b => { b.onclick = () => { meta = b.dataset.meta; planear(); }; });
+$('copiarplan').onclick = async e => {
+  const b = e.currentTarget, d = actual;
+  const txt = [`Mi plan de reconversión desde ${d.n} (${max(d)}% expuesto):`, ...elegidos(d).map((c, i) =>
+    `\n${i + 1}. ${c.x.n} (${max(c.x)}% expuesto)\nSueldo: ${textoSueldo(d, c.x)}\nReforzar: ${c.no.join(', ') || 'nada muy distinto'}\nRequisitos: ${estudios(c)}`),
+    ...(enClaude ? [] : [`\n${location.origin}${location.pathname}#${d.id}`])].join('\n');
+  try { await navigator.clipboard.writeText(txt); b.textContent = 'Copiado'; }
+  catch { b.textContent = 'No se pudo copiar'; }
+  setTimeout(() => { b.textContent = 'Copiar mi plan'; }, 1800);
+};
+
 function comparar() {
   $('duo').innerHTML = [actual, otro].filter(Boolean).map(d => `<div><h3>${esc(d.n)}</h3><div class="barras" style="margin:0">${barras(d)}</div><p class="paga">${d.y ? `Sueldo líquido mediano: <b>${pesos(d.y[1])}</b>` : d.o ? `Sueldo bruto: <b>${pesos(d.o.p[1])}</b> (antes de descuentos)` : 'Sin dato de sueldo confiable'}</p></div>`).join('');
 }

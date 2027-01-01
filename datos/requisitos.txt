@@ -1,0 +1,54 @@
+23-1011|titulo|Exige título de abogado/a
+23-1023|titulo|Exige título de abogado/a y concurso
+25-2021|titulo|Exige título de profesor/a o una habilitación legal para enseñar
+25-2031|titulo|Exige título de profesor/a; con otro título universitario afín te pueden autorizar hasta 5 años
+25-2011|titulo|Exige título de educador/a de párvulos o una habilitación legal para enseñar
+11-9032|titulo|En colegios municipales exige título profesional y, según el caso, tramo docente avanzado o 4 años haciendo clases
+21-1012|titulo|Suele exigir título de profesor/a y especialización
+21-1021|titulo|Pide título universitario de trabajador/a social
+19-3033|titulo|Exige título universitario de psicólogo/a
+29-1141|titulo|Exige título universitario de enfermero/a
+29-1215|no|Carrera demasiado larga para un cambio cercano
+29-1021|no|Carrera demasiado larga para un cambio cercano
+29-1051|titulo|Exige título universitario de químico/a farmacéutico/a
+29-1123|titulo|Exige título universitario de kinesiólogo/a
+29-1122|titulo|Exige título universitario de terapeuta ocupacional
+29-1127|titulo|Exige título universitario de fonoaudiólogo/a
+29-1031|titulo|Exige título universitario de nutricionista
+29-1131|titulo|Exige título de médico/a veterinario/a
+29-2034|titulo|Exige título en tecnología médica o radiología
+31-1131|titulo|Exige título técnico en enfermería
+31-9091|titulo|Exige formación técnica dental
+17-1011|titulo|Exige título de arquitecto/a
+17-2051|titulo|Exige título de ingeniería civil
+17-2112|titulo|Exige título de ingeniería industrial
+17-2141|titulo|Exige título de ingeniería mecánica
+17-2071|titulo|Exige título de ingeniería eléctrica
+17-2151|titulo|Exige título de ingeniería en minas
+19-1042|titulo|Exige título en ciencias o salud, y suele pedir posgrado
+19-2031|titulo|Exige título en química
+25-4022|titulo|Suele exigir título en bibliotecología
+13-2011|titulo|Exige título de contador/a
+53-2011|titulo|Exige licencia de piloto comercial, con una formación larga
+53-2031|licencia|Pide licencia de la DGAC: tener 18 años, certificado médico, instrucción y exámenes
+53-3032|licencia|Pide licencia profesional A-4: tener 20 años, 2 años con clase B y aprobar un curso. Los camiones articulados piden la A-5, con más exigencias
+53-3052|licencia|Pide licencia profesional A-3 para buses grandes, con curso y otra licencia profesional previa o un curso especial
+53-3054|licencia|Pide licencia profesional A-1 o A-2: tener 20 años, 2 años con clase B y aprobar un curso
+53-7051|licencia|Pide licencia especial clase D
+47-2073|licencia|Pide licencia especial clase D
+47-2111|licencia|Para ser instalador/a autorizado/a necesitas licencia de la SEC, que pide un título en electricidad o, en la clase D, certificar competencias
+47-2152|licencia|Para instalar gas necesitas licencia de la SEC; la clase 3 pide un título del área o aprobar un examen
+47-2231|licencia|Para declarar instalaciones ante la SEC necesitas licencia de instalador eléctrico, en general clase A o B
+33-9032|licencia|Pide enseñanza media, no tener condenas, aprobar un curso y autorización de la Subsecretaría de Prevención del Delito
+11-1011|experiencia|Suele pedir varios años de experiencia dirigiendo
+11-1021|experiencia|Suele pedir experiencia dirigiendo equipos
+11-2021|experiencia|Suele pedir experiencia dirigiendo equipos
+11-3031|experiencia|Suele pedir experiencia en finanzas y dirigiendo equipos
+11-9111|experiencia|Suele pedir experiencia en salud y dirigiendo equipos
+11-9051|experiencia|Suele pedir experiencia en restaurantes
+47-1011|experiencia|Suele pedir varios años de experiencia en obras
+35-1011|experiencia|Suele pedir varios años de experiencia en cocina
+33-2011|no|Voluntariado en Chile
+33-3051|no|Ingreso por escuela policial, con límites de edad
+27-2011|no|Ingreso poco estable
+27-2042|no|Ingreso poco estable
