@@ -91,6 +91,8 @@ button:hover,.boton:hover{background:#43332a}
 #caminos button{margin-top:auto}
 .baja{margin-top:8px;font-size:28px;line-height:1.1}.baja b{font-weight:800}.baja small{font-size:15px}
 #plan .nota{font-size:15px}
+#interes{margin-top:28px;padding-top:22px;border-top:2px solid #d99a10}
+#interes .acc{margin-top:14px}
 .oculto{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
 #comparar{background:var(--tinta);color:var(--papel)}
 #comparar form{max-width:560px}
@@ -168,6 +170,12 @@ input{font-size:17px}}
   <ul id="caminos" aria-live="polite"></ul>
   <div class="acc"><button type="button" id="copiarplan">Copiar mi plan</button></div>
   <p class="nota">Es una orientación para explorar, no una garantía de empleo. Confirma los requisitos antes de decidir. <a href="#metodo" id="vermetodo" style="color:inherit">Cómo los elegimos</a></p>
+  <div id="interes" hidden>
+    <h3>¿Usarías un plan de 90 días, con cursos y habilidades paso a paso?</h3>
+    <p>Todavía no existe; estamos evaluando si hacerlo.</p>
+    <div class="acc"><button type="button" data-interes="si">Sí, lo usaría</button><button type="button" class="claro" data-interes="no">No</button></div>
+    <p id="gracias" role="status"></p>
+  </div>
 </section>
 <section class="banda" id="comparar">
   <h2>Compáralo con otro trabajo</h2>
@@ -194,7 +202,8 @@ input{font-size:17px}}
   </div>
 </section>
 </main>
-<footer class="banda"><p>Datos: Anthropic Economic Index (CC BY) y O*NET, del Departamento de Trabajo de EE. UU. (CC BY 4.0), traducidos y resumidos al español. Sueldos: Casen 2024, Ministerio de Desarrollo Social y Familia; MiFuturo, Ministerio de Educación; y Poder Judicial de Chile. Proyecto independiente, sin relación con Anthropic. O*NET® es marca de USDOL/ETA, que no ha aprobado ni probado estas modificaciones.</p></footer>
+<footer class="banda"><p>Datos: Anthropic Economic Index (CC BY) y O*NET, del Departamento de Trabajo de EE. UU. (CC BY 4.0), traducidos y resumidos al español. Sueldos: Casen 2024, Ministerio de Desarrollo Social y Familia; MiFuturo, Ministerio de Educación; y Poder Judicial de Chile. Proyecto independiente, sin relación con Anthropic. O*NET® es marca de USDOL/ETA, que no ha aprobado ni probado estas modificaciones.</p>
+<p id="avisomedir" style="margin-top:12px" hidden>Medición: contamos cuántas veces se usa la sección «Si quisieras cambiarte»: verla, elegir una prioridad, abrir una ficha o una fuente, copiar el plan y responder la pregunta. No usamos cookies ni enviamos tu profesión o lo que escribes. Usamos <a href="https://www.goatcounter.com/help/privacy" style="color:inherit">GoatCounter</a>, que no guarda tu IP: la mantiene en memoria hasta 8 horas para no contarte dos veces. Puede guardar totales por país, idioma, navegador y sistema operativo. Si tu navegador pide no ser rastreado, no contamos nada.</p></footer>
 
 <dialog id="dialogo" aria-labelledby="tt">
   <div><h2 id="tt">Tu imagen</h2><img id="vista" alt="" width="1080" height="1350" hidden>
@@ -210,6 +219,7 @@ input{font-size:17px}}
 <script src="datos/datos.js"></script>
 <script src="datos/caminos.js"></script>
 <script src="tarjeta.js"></script>
+<script src="medir.js"></script>
 <script src="app.js"></script>
 <script src="fondo.js"></script>
 </body>

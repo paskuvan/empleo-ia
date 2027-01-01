@@ -70,6 +70,7 @@ Luego abre <http://localhost:4173>.
 index.html             Página y estilos
 app.js                 Buscador, figura, fichas, comparador y listas
 fondo.js               Fondo animado de la portada
+medir.js               Conteo de usos del plan, sin cookies ni profesión
 tarjeta.js             Imagen descargable
 compartir.png          Vista previa para redes
 datos/

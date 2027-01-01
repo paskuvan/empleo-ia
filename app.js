@@ -284,6 +284,7 @@ function planear() {
   const d = actual, hay = !!CAMINOS[d.id], tres = elegidos(d);
   $('metas').hidden = !hay;
   $('copiarplan').hidden = !tres.length;
+  $('interes').hidden = !MIDE || !hay;
   $('planintro').textContent = hay ? `Trabajos parecidos al de ${d.n} y al menos 10 puntos menos expuestos.`
     : max(d) < 20 ? `${d.n} ya está entre los trabajos poco expuestos, así que no te sugerimos un cambio.`
     : `No encontramos un trabajo lo bastante parecido a ${d.n} y menos expuesto entre los ${D.length} del sitio. Preferimos decirlo antes que sugerir uno forzado.`;
@@ -297,14 +298,26 @@ function planear() {
     <button class="claro" data-id="${c.id}" aria-label="Ver ficha de ${esc(c.x.n)}">Ver ficha</button></li>`).join('')
     || (hay ? '<li>Ninguno de los trabajos cercanos tiene un sueldo mayor que podamos comparar con el tuyo. Prueba con otra prioridad.</li>' : '');
 }
-document.querySelectorAll('[data-meta]').forEach(b => { b.onclick = () => { meta = b.dataset.meta; planear(); }; });
+document.querySelectorAll('[data-meta]').forEach(b => { b.onclick = () => { meta = b.dataset.meta; planear(); contar(`prioridad-${meta}`); }; });
+$('caminos').addEventListener('click', e => { if (e.target.closest('.fuente a')) contar('plan-fuente'); else if (e.target.closest('[data-id]')) contar('plan-ficha'); });
+if (MIDE) {
+  $('avisomedir').hidden = false;
+  // Se cuenta cuando las tarjetas llegan al tercio central de la pantalla.
+  const mira = new IntersectionObserver(v => { if (v.some(x => x.isIntersecting) && $('caminos').querySelector('h3')) { contar('plan-visto'); mira.disconnect(); } }, { rootMargin: '-33% 0px' });
+  mira.observe($('caminos'));
+}
+document.querySelectorAll('[data-interes]').forEach(b => { b.onclick = () => {
+  contar(`plan-90-${b.dataset.interes}`);
+  document.querySelectorAll('[data-interes]').forEach(x => { x.disabled = true; });
+  $('gracias').textContent = 'Gracias, nos ayuda a decidir.';
+}; });
 $('vermetodo').onclick = () => { $('metodo-plan').open = true; };
 $('copiarplan').onclick = async e => {
   const b = e.currentTarget, d = actual;
   const txt = [`Mi plan de reconversión desde ${d.n} (${max(d)}% expuesto):`, ...elegidos(d).map((c, i) =>
     `\n${i + 1}. ${c.x.n} (${max(c.x)}% expuesto)\nSueldo: ${textoSueldo(d, c.x)}\nReforzar: ${c.no.join(', ') || 'nada muy distinto'}\nRequisitos: ${estudios(c)}`),
     ...(enClaude ? [] : [`\n${location.origin}${location.pathname}#${d.id}`])].join('\n');
-  try { await navigator.clipboard.writeText(txt); b.textContent = 'Copiado'; }
+  try { await navigator.clipboard.writeText(txt); b.textContent = 'Copiado'; contar('plan-copiado'); }
   catch { b.textContent = 'No se pudo copiar'; }
   setTimeout(() => { b.textContent = 'Copiar mi plan'; }, 1800);
 };
